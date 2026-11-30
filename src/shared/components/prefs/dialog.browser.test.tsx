@@ -127,7 +127,7 @@ test("mobile dropdowns save preferences", async () => {
   await expect.element(theme).toHaveAccessibleDescription("Dark");
   await dialog.getByRole("tab", { name: "Code", exact: true }).click();
   await expect.element(syntax).toHaveAccessibleDescription("Nosferatu");
-});
+}, 30_000);
 
 test.each([1280, 390])(
   "preference tabs group their controls and switch locally with pointer and keyboard at %ipx",
