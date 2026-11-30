@@ -239,7 +239,11 @@ const config = defineConfig({
     return [
       devtools(),
       mdxContentAttributes(),
-      contentCollections({ configPath: "config/content-collections.ts" }),
+      // Vitest resolves projects in parallel; only its unnamed Node project should initialize the shared config cache.
+      contentCollections({
+        configPath: "config/content-collections.ts",
+        isEnabled: (viteConfig) => !viteConfig.test?.name || viteConfig.test.name === "node",
+      }),
       process.env.VITEST !== "true" && process.env.STORYBOOK !== "true" && netlify(),
       process.env.STORYBOOK !== "true" &&
         tanstackStart({
