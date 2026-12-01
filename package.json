@@ -31,7 +31,7 @@
   },
   "dependencies": {
     "@material/material-color-utilities": "0.4.0",
-    "@reduxjs/toolkit": "^2.15.0",
+    "@reduxjs/toolkit": "^2.16.0",
     "@tanstack/charts": "1.5.0",
     "@tanstack/react-devtools": "0.10.15",
     "@tanstack/react-query": "5.108.4",
