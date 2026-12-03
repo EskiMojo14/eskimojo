@@ -35,6 +35,7 @@ const config: StorybookConfig = {
   }),
   previewHead: (head) =>
     `${head}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link rel="stylesheet" href="${symbolsUrl}" crossorigin="anonymous">`,
+  storySorts: [{ method: "alphabetical", order: ["Welcome", "Foundations", "Components"] }],
 };
 
 export default config;
