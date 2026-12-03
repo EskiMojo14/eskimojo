@@ -1,8 +1,24 @@
-import { create, getPreferredColorScheme } from "storybook/theming";
+import { create } from "storybook/theming";
 
 import { palette } from "./palette.gen";
 
 const font = '"Paper Mono", monospace';
+
+/// https://github.com/storybookjs/storybook/blob/49450d0dd7ba58a760ebadc58de210e2f1cfa87d/code/core/src/theming/utils.ts#L62
+export const getPreferredColorScheme = () => {
+  if (!globalThis.matchMedia) {
+    return "light";
+  }
+
+  const isDarkThemePreferred = globalThis.matchMedia("(prefers-color-scheme: dark)").matches;
+
+  if (isDarkThemePreferred) {
+    return "dark";
+  }
+
+  return "light";
+};
+
 const scheme = getPreferredColorScheme();
 
 // Storybook derives tints from these values, so they must be literal colors rather

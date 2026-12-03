@@ -253,12 +253,5 @@ export default definePreview({
     },
 
     layout: "centered",
-
-    options: {
-      storySort: {
-        method: "alphabetical",
-        order: ["Welcome", "Foundations", "Components"],
-      },
-    },
   },
 });
