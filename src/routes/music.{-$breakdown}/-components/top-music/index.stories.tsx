@@ -138,6 +138,9 @@ export const Wide = meta.story({
     await userEvent.click(canvas.getByRole("tab", { name: "Artists" }));
     await waitFor(() => expect(canvas.getByRole("region", { name: "Top artists" })).toBeVisible());
     await expect(canvas.queryByRole("region", { name: "Top tracks" })).not.toBeInTheDocument();
+    await waitFor(() =>
+      expect(document.documentElement.matches(":active-view-transition")).toBe(false),
+    );
   },
 });
 
@@ -157,8 +160,14 @@ export const Mobile = meta.story({
     await waitFor(() => expect(canvas.getByRole("region", { name: "Top tracks" })).toBeVisible());
     await userEvent.keyboard("{Enter}");
     await waitFor(() => expect(canvas.getByRole("region", { name: "Top albums" })).toBeVisible());
+    await waitFor(() =>
+      expect(document.documentElement.matches(":active-view-transition")).toBe(false),
+    );
     await userEvent.keyboard("{ArrowRight}{Enter}");
     await waitFor(() => expect(canvas.getByRole("region", { name: "Top artists" })).toBeVisible());
+    await waitFor(() =>
+      expect(document.documentElement.matches(":active-view-transition")).toBe(false),
+    );
   },
 });
 
@@ -219,5 +228,8 @@ export const Loading = meta.story({
     await expect(canvas.queryByRole("list")).not.toBeInTheDocument();
     await userEvent.click(canvas.getByRole("tab", { name: "Artists" }));
     await waitFor(() => expect(canvas.getByRole("tabpanel", { name: "Artists" })).toBeVisible());
+    await waitFor(() =>
+      expect(document.documentElement.matches(":active-view-transition")).toBe(false),
+    );
   },
 });
