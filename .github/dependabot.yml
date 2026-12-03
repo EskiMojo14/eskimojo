@@ -27,6 +27,10 @@ updates:
       - dependency-name: "@playwright/test"
         versions: ["1.65.1"]
     groups:
+      storybook:
+        patterns:
+          - "storybook"
+          - "@storybook/*"
       npm:
         patterns:
           - "*"
