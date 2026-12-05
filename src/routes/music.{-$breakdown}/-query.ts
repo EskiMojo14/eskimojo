@@ -3,7 +3,6 @@ import { createServerFn, createServerOnlyFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import * as v from "valibot";
 
-import { anyAbortSignal } from "#/utils/index.ts";
 import * as vUtils from "#/utils/valibot";
 
 import { addArtworkPalettes } from "./-artwork-palette.server";
@@ -131,10 +130,11 @@ export const getMusicArtworkFn = createServerFn({ method: "POST" })
   .validator(musicArtworkParams)
   .handler(({ data }) => resolveMusicArtwork(data, getRequest().signal));
 
-export const getMusicArtwork = (
-  { tracks = [], albums = [], artists = [] }: Partial<v.InferInput<typeof musicArtworkParams>>,
-  signalOpt?: AbortSignal,
-) => {
+export const getMusicArtwork = ({
+  tracks = [],
+  albums = [],
+  artists = [],
+}: Partial<v.InferInput<typeof musicArtworkParams>>) => {
   const params = { tracks, albums, artists };
 
   return queryOptions({
@@ -144,12 +144,10 @@ export const getMusicArtwork = (
         return { tracks: [], albums: [], artists: [], retryAfterMs: undefined };
       }
 
-      const requestSignal = anyAbortSignal(signal, signalOpt);
-
       try {
-        return await getMusicArtworkFn({ data: params, signal: requestSignal });
+        return await getMusicArtworkFn({ data: params, signal });
       } catch (error) {
-        requestSignal.throwIfAborted();
+        signal.throwIfAborted();
         console.error("Failed to load music artwork; using Last.fm artwork or icons.", error);
 
         return {
@@ -196,14 +194,10 @@ export const getRecentTracksFn = createServerFn({ method: "GET" })
     return response;
   });
 
-export const getRecentTracks = (
-  params: v.InferInput<typeof getRecentTracksParams>,
-  signalOpt?: AbortSignal,
-) =>
+export const getRecentTracks = (params: v.InferInput<typeof getRecentTracksParams>) =>
   queryOptions({
     queryKey: ["recent-tracks", params],
-    queryFn: ({ signal }) =>
-      getRecentTracksFn({ data: params, signal: anyAbortSignal(signal, signalOpt) }),
+    queryFn: ({ signal }) => getRecentTracksFn({ data: params, signal }),
     select: (res) => res.recenttracks.track,
   });
 
@@ -265,14 +259,10 @@ export const getTopTracksFn = createServerFn({ method: "GET" })
     return response;
   });
 
-export const getTopTracks = (
-  params: v.InferInput<typeof getTopTracksParams>,
-  signalOpt?: AbortSignal,
-) =>
+export const getTopTracks = (params: v.InferInput<typeof getTopTracksParams>) =>
   queryOptions({
     queryKey: ["top-tracks", params],
-    queryFn: ({ signal }) =>
-      getTopTracksFn({ data: params, signal: anyAbortSignal(signal, signalOpt) }),
+    queryFn: ({ signal }) => getTopTracksFn({ data: params, signal }),
     select: (res) => res.toptracks.track,
   });
 
@@ -298,14 +288,10 @@ export const getTopAlbumsFn = createServerFn({ method: "GET" })
     return response;
   });
 
-export const getTopAlbums = (
-  params: v.InferInput<typeof getTopAlbumsParams>,
-  signalOpt?: AbortSignal,
-) =>
+export const getTopAlbums = (params: v.InferInput<typeof getTopAlbumsParams>) =>
   queryOptions({
     queryKey: ["top-albums", params],
-    queryFn: ({ signal }) =>
-      getTopAlbumsFn({ data: params, signal: anyAbortSignal(signal, signalOpt) }),
+    queryFn: ({ signal }) => getTopAlbumsFn({ data: params, signal }),
     select: (res) => res.topalbums.album,
   });
 
@@ -356,14 +342,10 @@ export const getTopArtistsFn = createServerFn({ method: "GET" })
     return response;
   });
 
-export const getTopArtists = (
-  params: v.InferInput<typeof getTopArtistsParams>,
-  signalOpt?: AbortSignal,
-) =>
+export const getTopArtists = (params: v.InferInput<typeof getTopArtistsParams>) =>
   queryOptions({
     queryKey: ["top-artists", params],
-    queryFn: ({ signal }) =>
-      getTopArtistsFn({ data: params, signal: anyAbortSignal(signal, signalOpt) }),
+    queryFn: ({ signal }) => getTopArtistsFn({ data: params, signal }),
     select: (res) => res.topartists.artist,
   });
 
@@ -389,9 +371,9 @@ export const getUserDataFn = createServerFn({ method: "GET" }).handler(() =>
   }),
 );
 
-export const getUserData = (signalOpt?: AbortSignal) =>
+export const getUserData = () =>
   queryOptions({
     queryKey: ["user"],
-    queryFn: ({ signal }) => getUserDataFn({ signal: anyAbortSignal(signal, signalOpt) }),
+    queryFn: ({ signal }) => getUserDataFn({ signal }),
     select: (res) => res.user,
   });

@@ -65,9 +65,6 @@ export const promiseAllSettledKeyed = async <T extends Record<PropertyKey, unkno
   return unsafeFromEntries(entries) as never;
 };
 
-export const anyAbortSignal = (...signals: Array<AbortSignal | undefined>): AbortSignal =>
-  AbortSignal.any(signals.filter((x) => !!x));
-
 export const upfetch = up(fetch);
 
 type CodeLanguage = "css" | "esquery" | "js" | "regex" | "ts" | "tsx";

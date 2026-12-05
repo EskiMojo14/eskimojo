@@ -118,21 +118,17 @@ test("propagates artwork request cancellation without logging or caching fallbac
       return HttpResponse.text("Service unavailable", { status: 503 });
     }),
   );
-  const controller = new AbortController();
-  onTestFinished(() => controller.abort());
 
-  const options = getMusicArtwork(
-    {
-      tracks: [{ name: "Cancelled Track", artist: "Example Artist" }],
-    },
-    controller.signal,
-  );
+  const options = getMusicArtwork({
+    tracks: [{ name: "Cancelled Track", artist: "Example Artist" }],
+  });
 
-  const reason = new DOMException("Artwork request cancelled", "AbortError");
   const request = client.query(options);
-  const cancellation = started.promise.then(() => controller.abort(reason));
-  await expect(request).rejects.toBe(reason);
-  await cancellation;
+  await started.promise;
+
+  await client.cancelQueries({ queryKey: options.queryKey });
+  await expect(request).rejects.toThrow("CancelledError");
+
   expect(client.getQueryData(options.queryKey)).toBeUndefined();
   expect(log).not.toHaveBeenCalled();
 });
