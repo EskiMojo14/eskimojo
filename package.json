@@ -55,7 +55,7 @@
     "tanstack-meta": "^0.6.1",
     "up-fetch": "^2.6.3",
     "use-local-slice": "^2.0.0",
-    "valibot": "^1.5.0",
+    "valibot": "^1.6.0",
     "web-haptics": "^0.0.6"
   },
   "devDependencies": {
