@@ -98,7 +98,7 @@
     "mdx-content-mapper": "^0.0.4",
     "mix-n-matchers": "^3.0.0",
     "modern-web-guidance": "^1.0.3",
-    "msw": "^3.0.8",
+    "msw": "^3.0.9",
     "msw-storybook-addon": "https://pkg.pr.new/mswjs/msw-storybook-addon@199",
     "playwright": "1.65.0",
     "postcss": "^8.5.34",
