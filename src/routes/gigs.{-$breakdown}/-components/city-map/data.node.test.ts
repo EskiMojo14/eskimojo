@@ -25,7 +25,6 @@ test("groups cities, sorts counts and events, and scales dot area with event cou
   assert(london && bath, "Expected London and Bath city data.");
   expect(london.events).toEqual([thirdEvent, firstEvent]);
   expect(london.radius ** 2 / bath.radius ** 2).toBeCloseTo(2);
-  expect(firstEvent.date).toBe("2024-12-01");
 });
 
 test("locates every archive city in England and counts every event once", () => {

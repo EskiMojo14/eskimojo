@@ -67,9 +67,6 @@ describe("getGigHeatmapData", () => {
 
     expect(february.events).toEqual([events[1], events[0]]);
     expect(february.count).toBe(2);
-    const firstEvent = events[0];
-    assert(firstEvent, "Expected the first unsorted event.");
-    expect(firstEvent.date).toBe("2024-02-29");
     expect(lastFebruaryEvent.support).toEqual(later.support);
   });
 

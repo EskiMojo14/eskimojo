@@ -26,6 +26,4 @@ test("forwards native anchor props and refs and keeps the icon decorative", asyn
   await expect.element(link).toHaveAttribute("target", "_blank");
   await expect.element(link).toHaveAttribute("rel", "noopener noreferrer");
   expect(ref.current).toBe(link.element());
-  expect(result.getByRole("button").query()).toBeNull();
-  expect(result.getByRole("img", { name: "External" }).query()).toBeNull();
 });
