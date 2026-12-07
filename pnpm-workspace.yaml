@@ -12,9 +12,10 @@ minimumReleaseAgeExcludePrune: true
 overrides:
   vite@*: "catalog:"
   vitest@*: "catalog:"
+  "@tanstack/router-core": "1.172.0"
 patchedDependencies:
   "@material/material-color-utilities@0.4.0": patches/@material__material-color-utilities@0.4.0.patch
-  "@tanstack/router-core@1.171.39": patches/@tanstack__router-core@1.171.39.patch
+  "@tanstack/router-core@1.172.0": patches/@tanstack__router-core@1.172.0.patch
   postcss-extend-rule@4.0.0: patches/postcss-extend-rule@4.0.0.patch
 peerDependencyRules:
   allowAny:

@@ -9,6 +9,8 @@ export function observeViewTransitions() {
 
   const spy = vi.spyOn(document, "startViewTransition").mockImplementation((update) => {
     const transition = original(update);
+    void transition.ready.catch(() => {});
+    void transition.finished.catch(() => {});
     const resolve = waiting.shift();
 
     if (resolve) resolve(transition);
