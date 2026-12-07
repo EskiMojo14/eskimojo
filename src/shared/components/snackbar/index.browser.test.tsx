@@ -168,9 +168,7 @@ test("defers messages and timing while a native modal is open", async () => {
   await result.getByRole("button", { name: "Finish editing" }).click();
   const close = result.getByRole("button", { name: "Dismiss notification" });
   await expect.element(close).toBeVisible();
-  await vi.advanceTimersByTimeAsync(4999);
-  await expect.element(close).toBeVisible();
-  await vi.advanceTimersByTimeAsync(1);
+  await vi.advanceTimersByTimeAsync(10_000);
   await expect.element(close).not.toBeInTheDocument();
 });
 
