@@ -122,16 +122,20 @@ test("both tab levels slide while period and other navigation crossfade", async 
     const transition = await periodTransition;
     await transition.ready;
     expect(startTransition.mock.calls[0]?.[0]).toMatchObject({ types: ["music-period"] });
-    expect(
-      transitionKeyframes("::view-transition-new(music-results)").some(
-        (frame) => frame.opacity !== undefined,
-      ),
-    ).toBe(true);
-    expect(
-      transitionKeyframes("::view-transition-new(music-results)").some(
-        (frame) => frame.translate !== undefined,
-      ),
-    ).toBe(false);
+    await expect
+      .poll(() =>
+        transitionKeyframes("::view-transition-new(music-results)").some(
+          (frame) => frame.opacity !== undefined,
+        ),
+      )
+      .toBe(true);
+    await expect
+      .poll(() =>
+        transitionKeyframes("::view-transition-new(music-results)").some(
+          (frame) => frame.translate !== undefined,
+        ),
+      )
+      .toBe(false);
     await expect.element(result.getByText("Results for overall")).toBeVisible();
     await transition.finished;
 
@@ -141,11 +145,13 @@ test("both tab levels slide while period and other navigation crossfade", async 
     const tabTransition = await recentTracksTransition;
     expect(startTransition.mock.calls[1]?.[0]).toMatchObject({ types: ["tab-forward"] });
     await tabTransition.ready;
-    expect(
-      transitionKeyframes("::view-transition-new(tab-content)").some(
-        (frame) => frame.translate !== undefined,
-      ),
-    ).toBe(true);
+    await expect
+      .poll(() =>
+        transitionKeyframes("::view-transition-new(tab-content)").some(
+          (frame) => frame.translate !== undefined,
+        ),
+      )
+      .toBe(true);
     await expect
       .element(result.getByRole("tab", { name: "Recently played" }))
       .toHaveAttribute("aria-current", "page");
@@ -168,11 +174,13 @@ test("both tab levels slide while period and other navigation crossfade", async 
       types: ["tab-forward", "music-type"],
     });
     await albums.ready;
-    expect(
-      transitionKeyframes("::view-transition-new(tab-content)").some(
-        (frame) => frame.translate !== undefined,
-      ),
-    ).toBe(true);
+    await expect
+      .poll(() =>
+        transitionKeyframes("::view-transition-new(tab-content)").some(
+          (frame) => frame.translate !== undefined,
+        ),
+      )
+      .toBe(true);
     await albums.finished;
     await expect
       .element(result.getByRole("tabpanel", { name: "Albums", exact: true }))
@@ -185,27 +193,33 @@ test("both tab levels slide while period and other navigation crossfade", async 
       types: ["tab-backward", "music-type"],
     });
     await tracks.ready;
-    expect(
-      transitionKeyframes("::view-transition-new(tab-content)").some(
-        (frame) => frame.translate !== undefined,
-      ),
-    ).toBe(true);
+    await expect
+      .poll(() =>
+        transitionKeyframes("::view-transition-new(tab-content)").some(
+          (frame) => frame.translate !== undefined,
+        ),
+      )
+      .toBe(true);
     await tracks.finished;
 
     const homeTransition = transitions.next();
     await result.getByRole("link", { name: "Home", exact: true }).click();
     const home = await homeTransition;
     await home.ready;
-    expect(
-      transitionKeyframes("::view-transition-old(music-results)").some(
-        (frame) => frame.opacity !== undefined,
-      ),
-    ).toBe(true);
-    expect(
-      transitionKeyframes("::view-transition-old(music-results)").some(
-        (frame) => frame.translate !== undefined,
-      ),
-    ).toBe(false);
+    await expect
+      .poll(() =>
+        transitionKeyframes("::view-transition-old(music-results)").some(
+          (frame) => frame.opacity !== undefined,
+        ),
+      )
+      .toBe(true);
+    await expect
+      .poll(() =>
+        transitionKeyframes("::view-transition-old(music-results)").some(
+          (frame) => frame.translate !== undefined,
+        ),
+      )
+      .toBe(false);
     await home.finished;
   } finally {
     for (const entry of startTransition.mock.results) {
