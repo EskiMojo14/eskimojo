@@ -28,11 +28,17 @@
               enum:
                 - architect-like-corbin
                 - choose-libraries-like-corbin
+                - code-style-like-corbin
                 - docs-like-corbin
+                - fetch-data-like-corbin
                 - git-like-corbin
                 - maintain-like-corbin
+                - make-change-descriptions-like-corbin
+                - monorepo-like-corbin
                 - perf-like-corbin
+                - rethink-code-like-corbin
                 - scaffold-like-corbin
+                - sql-like-corbin
                 - test-like-corbin
                 - ui-like-corbin
                 - web-stack-like-corbin
