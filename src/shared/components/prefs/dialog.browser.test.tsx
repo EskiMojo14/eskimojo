@@ -20,11 +20,26 @@ import {
 
 import { PreferencesDialog } from "./dialog";
 
+function mockReducedMotion() {
+  const matchMedia = window.matchMedia.bind(window);
+
+  return vi.spyOn(window, "matchMedia").mockImplementation((query) => {
+    const result = matchMedia(query);
+
+    if (query === "(prefers-reduced-motion: reduce)") {
+      Object.defineProperty(result, "matches", { value: true });
+    }
+
+    return result;
+  });
+}
+
 beforeEach(async () => {
   await page.viewport(1280, 800);
 });
 
 test("mobile dropdowns save preferences", async () => {
+  using media = mockReducedMotion();
   await page.viewport(390, 568);
 
   const result = await page.renderWithProviders(<NavigationLayout />, {
@@ -79,6 +94,7 @@ test("mobile dropdowns save preferences", async () => {
   }
 
   await dialog.getByRole("tab", { name: "Code", exact: true }).click();
+  expect(media).toHaveBeenCalledWith("(prefers-reduced-motion: reduce)");
   await expect.element(syntax).toHaveAccessibleDescription("Dracula Pro");
 
   for (const value of darkSyntaxOptions.options) {
@@ -254,17 +270,7 @@ test("tab changes still work without element-scoped transition support", async (
 test.runIf("startViewTransition" in HTMLElement.prototype)(
   "reduced motion switches tabs without starting an element transition",
   async () => {
-    const matchMedia = window.matchMedia.bind(window);
-
-    using media = vi.spyOn(window, "matchMedia").mockImplementation((query) => {
-      const result = matchMedia(query);
-
-      if (query === "(prefers-reduced-motion: reduce)") {
-        Object.defineProperty(result, "matches", { value: true });
-      }
-
-      return result;
-    });
+    using media = mockReducedMotion();
 
     const result = await page.renderWithProviders(<PreferencesDialog open />);
     const dialog = result.getByRole("dialog", { name: "Preferences" });

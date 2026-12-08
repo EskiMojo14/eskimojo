@@ -3,7 +3,7 @@ import { passthrough } from "msw";
 
 import { HomePage } from "#/routes/_home/-index.e2e.model";
 import { SnackbarModel } from "#/shared/components/snackbar/index.e2e.model";
-import { disposablePromise } from "#/utils";
+import { disposablePromise } from "#test/common/disposable-promise";
 import { createTest, expect } from "#test/e2e";
 import { mockServerFn } from "#test/e2e/msw";
 import { serverFns } from "#test/e2e/server-fns.gen";

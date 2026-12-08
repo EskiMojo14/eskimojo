@@ -1,5 +1,7 @@
-import { http, HttpResponse } from "msw";
-import { fromJSON, toCrossJSONAsync } from "seroval";
+import { http } from "msw";
+import { fromJSON } from "seroval";
+
+import { serializeServerFnResponse } from "#test/common/server-fn";
 
 type ServerFunction = {
   // oxlint-disable-next-line anti-slop/no-unknown-returns -- The generic helper preserves each function's response type.
@@ -67,15 +69,11 @@ export function mockServerFn<const TData, const TResponse>(
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion
       result = await mock(data as TData);
     } catch (error) {
-      return HttpResponse.json(await toCrossJSONAsync({ error }), {
-        headers: { "x-tss-serialized": "true" },
-      });
+      return serializeServerFnResponse({ error });
     }
 
     if (result instanceof Response) return result;
 
-    return HttpResponse.json(await toCrossJSONAsync({ result }), {
-      headers: { "x-tss-serialized": "true" },
-    });
+    return serializeServerFnResponse({ result });
   });
 }

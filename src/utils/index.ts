@@ -7,14 +7,10 @@ export function capitalize<T extends string>(str: T): Capitalize<T> {
   return (str.charAt(0).toUpperCase() + str.slice(1)) as Capitalize<T>;
 }
 
-export const unsafeKeys: <T extends object>(obj: T) => Array<keyof T> = Object.keys;
-
 export const unsafeEntries: <T extends object>(obj: T) => Array<[keyof T, T[keyof T]]> =
   Object.entries;
 
-export const unsafeFromEntries: <
-  const TEntries extends ReadonlyArray<readonly [PropertyKey, unknown]>,
->(
+const unsafeFromEntries: <const TEntries extends ReadonlyArray<readonly [PropertyKey, unknown]>>(
   entries: TEntries,
 ) => {
   -readonly [TEntry in TEntries[number] as TEntry[0]]: TEntry[1];
@@ -23,13 +19,6 @@ export const unsafeFromEntries: <
 // oxlint-disable-next-line anti-slop/no-object-parameters -- This reflection helper intentionally accepts any object.
 const enumerableKeys = (obj: object) =>
   Reflect.ownKeys(obj).filter((key) => Object.getOwnPropertyDescriptor(obj, key)?.enumerable);
-
-/** A manually resolved promise that also resolves on disposal to release waiting work. */
-export function disposablePromise() {
-  const promise = Promise.withResolvers<void>();
-
-  return { ...promise, [Symbol.dispose]: () => promise.resolve() };
-}
 
 export const promiseAllKeyed = async <T extends Record<PropertyKey, unknown>>(
   keyed: T,
@@ -41,26 +30,6 @@ export const promiseAllKeyed = async <T extends Record<PropertyKey, unknown>>(
   );
 
   // SAFETY: Every output pair retains its source key and the awaited value read from that key.
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-  return unsafeFromEntries(entries) as never;
-};
-
-export const promiseAllSettledKeyed = async <T extends Record<PropertyKey, unknown>>(
-  keyed: T,
-): Promise<{
-  [K in keyof T]: PromiseSettledResult<Awaited<T[K]>>;
-}> => {
-  const keys = enumerableKeys(keyed);
-  const results = await Promise.allSettled(keys.map((key) => keyed[key]));
-
-  const entries = keys.map((key, index) => {
-    const result = results[index];
-    assert(result, "Missing settled result for enumerable key.");
-
-    return [key, result] as const;
-  });
-
-  // SAFETY: Each settled result is paired with the same key used to read its promise.
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   return unsafeFromEntries(entries) as never;
 };

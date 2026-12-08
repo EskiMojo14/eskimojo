@@ -1,6 +1,8 @@
-import { http, HttpResponse } from "msw/http";
+import { http } from "msw/http";
 import type { SerovalJSON } from "seroval";
-import { fromJSON, toCrossJSONAsync } from "seroval";
+import { fromJSON } from "seroval";
+
+import { serializeServerFnResponse } from "#test/common/server-fn";
 
 /** Mocks a Vite-compiled server function in browser tests. */
 export function mockServerFn<const TData, const TResponse>(
@@ -43,13 +45,9 @@ export function mockServerFn<const TData, const TResponse>(
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion
       const result = await mock(data as TData);
 
-      return HttpResponse.json(await toCrossJSONAsync({ result }), {
-        headers: { "x-tss-serialized": "true" },
-      });
+      return serializeServerFnResponse({ result });
     } catch (error) {
-      return HttpResponse.json(await toCrossJSONAsync({ error }), {
-        headers: { "x-tss-serialized": "true" },
-      });
+      return serializeServerFnResponse({ error });
     }
   });
 }

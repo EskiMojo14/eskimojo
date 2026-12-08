@@ -3,7 +3,7 @@ import { http, HttpResponse } from "msw";
 import { network } from "virtual:msw";
 import { expect, onTestFinished, test, vi } from "vite-plus/test";
 
-import { disposablePromise } from "#/utils";
+import { disposablePromise } from "#test/common/disposable-promise";
 
 import { getMusicArtwork, getMusicArtworkFn } from "./-query";
 

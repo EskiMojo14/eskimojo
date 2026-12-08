@@ -2,7 +2,7 @@ import { http, HttpResponse } from "msw";
 import type { Locator, Page } from "playwright";
 
 import { HomePage } from "#/routes/_home/-index.e2e.model";
-import { disposablePromise } from "#/utils";
+import { disposablePromise } from "#test/common/disposable-promise";
 import { createTest, expect } from "#test/e2e";
 import { mockServerFn } from "#test/e2e/msw";
 import { serverFns } from "#test/e2e/server-fns.gen";
@@ -676,7 +676,6 @@ test("failed recent-track refresh keeps cached tracks and retries in place", asy
   await expect(music.recent.track("Let It Happen")).toBeVisible();
 
   network.use(...lastfm(failure));
-  // Recent tracks refresh every minute.
   await page.clock.fastForward("01:00");
   await skipRetryBackoff(page, music.recent.refreshNotice);
   await expect(music.recent.track("Let It Happen")).toBeVisible();
