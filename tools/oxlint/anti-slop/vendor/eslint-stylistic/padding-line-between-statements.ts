@@ -185,18 +185,44 @@ function isBlockLikeStatement(
   if (isIIFEStatement(node))
     return true
 
-  // Checks the last token is a closing brace of blocks.
+  // Avoid range-index AST lookup here: Oxlint compatibility implementations
+  // do not reliably handle every closing-brace token.
   const lastToken = sourceCode.getLastToken(node, isNotSemicolonToken)
-  const belongingNode
-    = lastToken && isClosingBraceToken(lastToken)
-      ? sourceCode.getNodeByRangeIndex(lastToken.range[0])
-      : null
+  if (!lastToken || !isClosingBraceToken(lastToken))
+    return false
 
-  return (
-    !!belongingNode
-    && (belongingNode.type === 'BlockStatement'
-      || belongingNode.type === 'SwitchStatement')
-  )
+  switch (node.type) {
+    case 'BlockStatement':
+    case 'SwitchStatement':
+    case 'StaticBlock':
+    case 'ClassDeclaration':
+    case 'ClassExpression':
+    case 'FunctionDeclaration':
+    case 'FunctionExpression':
+    case 'ArrowFunctionExpression':
+    case 'TSModuleBlock':
+    case 'TSInterfaceBody':
+    case 'TSTypeLiteral':
+      return true
+    case 'IfStatement':
+      return node.consequent.type === 'BlockStatement'
+        || node.alternate?.type === 'BlockStatement'
+    case 'ForStatement':
+    case 'ForInStatement':
+    case 'ForOfStatement':
+    case 'WhileStatement':
+    case 'WithStatement':
+      return node.body?.type === 'BlockStatement'
+    case 'TryStatement':
+      return node.block.type === 'BlockStatement'
+    case 'ExportNamedDeclaration':
+    case 'ExportDefaultDeclaration':
+      if (!node.declaration)
+        return false
+      return isBlockLikeStatement(node.declaration, sourceCode)
+    default:
+      return false
+  }
 }
 
 /**
