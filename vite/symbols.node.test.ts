@@ -33,6 +33,7 @@ async function compile(source: string, knownSymbols: Array<string> = []) {
     build: {
       write: false,
       minify: true,
+      sourcemap: true,
       rolldownOptions: {
         input: "/symbol-fixture.tsx",
         external: ["react/jsx-runtime", "react/jsx-dev-runtime"],
