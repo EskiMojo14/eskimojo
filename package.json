@@ -112,7 +112,7 @@
     "remark-frontmatter": "^5.0.0",
     "remark-gfm": "^4.0.1",
     "remark-mdx-frontmatter": "^6.0.0",
-    "seroval": "^1.9.1",
+    "seroval": "^1.9.3",
     "storybook": "11.0.5",
     "stylelint": "^18.2.0",
     "stylelint-declaration-strict-value": "^1.13.0",
