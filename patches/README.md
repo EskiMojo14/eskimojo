@@ -17,16 +17,6 @@
   Remove when the published package includes the extensions, after verifying
   `vp run theme:generate` and the theme generator tests without the patch.
 
-- [MDX Content Mapper 0.0.2](mdx-content-mapper@0.0.2.patch):
-  Guard image-resource metadata assignments while processing Markdown labels,
-  destinations, and titles. Standard Markdown links emit these tokens without
-  creating an image resource; the original unconditional `nonNull(resource)`
-  assertions crash MDX type-checking. The guards preserve metadata collection
-  for images while leaving ordinary links alone. No upstream issue or pull
-  request is recorded for this patch. Remove when the published mapper handles
-  these tokens without an image resource, after verifying `vp run typecheck`
-  on MDX containing both links and images without the patch.
-
 - [TanStack Router Core 1.171.39](@tanstack__router-core@1.171.39.patch):
   Handle the `ready` and `finished` promises of navigation view transitions.
   The router only returns `updateCallbackDone`, so when a navigation starts

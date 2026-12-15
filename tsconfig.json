@@ -32,7 +32,7 @@
   },
   "contentMappers": [
     {
-      "package": "mdx-content-mapper",
+      "package": "@mdx-js/content-mapper",
       "extensions": [".mdx"],
       "options": {
         "checkMdx": true,

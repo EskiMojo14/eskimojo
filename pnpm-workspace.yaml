@@ -8,6 +8,8 @@ catalog:
   vite-plus: 1.10.0
   "@vitest/browser-playwright": 5.1.2
   "@vitest/coverage-v8": 5.1.2
+minimumReleaseAgeExclude:
+  - "@mdx-js/content-mapper@0.1.0"
 minimumReleaseAgeExcludePrune: true
 overrides:
   vite@*: "catalog:"

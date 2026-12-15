@@ -151,7 +151,7 @@ them automatically for a fresh checkout.
 
 ## Type-checking
 
-MDX checking is enabled through `mdx-content-mapper` in [tsconfig.json](../tsconfig.json), so run the
+MDX checking is enabled through `@mdx-js/content-mapper` in [tsconfig.json](../tsconfig.json), so run the
 project's TypeScript check with:
 
 ```sh
@@ -159,4 +159,4 @@ pnpm typecheck
 ```
 
 The current TypeScript dependency is pinned to `7.1.0-beta`, which satisfies
-`mdx-content-mapper`'s requirement for TypeScript 7.1 or newer.
+`@mdx-js/content-mapper`'s requirement for TypeScript 7.1 or newer.
