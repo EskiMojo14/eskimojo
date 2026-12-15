@@ -452,8 +452,8 @@ importers:
         specifier: ^6.0.0
         version: 6.0.0
       seroval:
-        specifier: ^1.9.3
-        version: 1.9.3
+        specifier: ^1.9.4
+        version: 1.9.4
       storybook:
         specifier: 11.0.5
         version: 11.0.5(@types/react@19.3.3)(prettier@3.9.10)(react@19.3.1)
@@ -6715,8 +6715,8 @@ packages:
     resolution: {integrity: sha512-CqbIVfk/7GL3ITwZI55lcPbpQbjHZ2DD5cUj4iH7E9YsCfHNJV1mx7yNp86Z84w5IpmkZZS/2s5vPOWmVWSdQg==}
     engines: {node: '>=10'}
 
-  seroval@1.9.3:
-    resolution: {integrity: sha512-m7QUncaWmhcYUdvla2I4v0jFtFe5FyFYNCtoprXpfL4fPG4Ic/cchbW0S0PITKLjSJndRXQJjfK9CVWim/MiVg==}
+  seroval@1.9.4:
+    resolution: {integrity: sha512-BJkJTbVUlkbQhP5E2ItIL5Ud5wb3wpJTBC0u1SjD/Ga64rhd1pE5M3vUsf8MjNG+neFgJod0zYobrW815qOw4w==}
     engines: {node: '>=20'}
 
   set-cookie-parser@3.2.2:
@@ -9915,8 +9915,8 @@ snapshots:
     dependencies:
       '@tanstack/history': 1.162.5
       cookie-es: 3.1.1
-      seroval: 1.9.3
-      seroval-plugins: 1.7.7(seroval@1.9.3)
+      seroval: 1.9.4
+      seroval-plugins: 1.7.7(seroval@1.9.4)
 
   '@tanstack/router-devtools-core@1.168.5(@tanstack/router-core@1.172.0(patch_hash=ca4760c021eb7ee5e36b00b0a0297b848a96b64ab21df1afaa601e7831335576))(csstype@3.2.3)':
     dependencies:
@@ -9989,7 +9989,7 @@ snapshots:
       '@tanstack/router-core': 1.172.0(patch_hash=ca4760c021eb7ee5e36b00b0a0297b848a96b64ab21df1afaa601e7831335576)
       '@tanstack/start-fn-stubs': 1.162.0
       '@tanstack/start-storage-context': 1.167.42
-      seroval: 1.9.3
+      seroval: 1.9.4
 
   '@tanstack/start-fn-stubs@1.162.0': {}
 
@@ -10008,7 +10008,7 @@ snapshots:
       lightningcss: 1.33.0
       pathe: 2.0.3
       picomatch: 4.0.7
-      seroval: 1.9.3
+      seroval: 1.9.4
       source-map: 0.7.6
       srvx: 1.0.8
       tinyglobby: 0.2.17
@@ -10039,7 +10039,7 @@ snapshots:
       '@tanstack/start-storage-context': 1.167.42
       cookie-es: 3.1.1
       fetchdts: 0.2.0
-      seroval: 1.9.3
+      seroval: 1.9.4
 
   '@tanstack/start-storage-context@1.167.42':
     dependencies:
@@ -13941,13 +13941,13 @@ snapshots:
     dependencies:
       seroval: 1.6.12
 
-  seroval-plugins@1.7.7(seroval@1.9.3):
+  seroval-plugins@1.7.7(seroval@1.9.4):
     dependencies:
-      seroval: 1.9.3
+      seroval: 1.9.4
 
   seroval@1.6.12: {}
 
-  seroval@1.9.3: {}
+  seroval@1.9.4: {}
 
   set-cookie-parser@3.2.2: {}
 
