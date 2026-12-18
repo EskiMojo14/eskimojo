@@ -17,6 +17,13 @@ to exclude the TanStack Start and Netlify application plugins, as well as the
 application MDX plugin. Keep these plugins enabled for normal application
 builds; Storybook's framework handles its own routing and server-code mocks.
 
+### Dependabot previews
+
+Both projects skip Deploy Previews for Dependabot pull requests unless the pull
+request has the `preview` label, using the `ignore` command in `netlify.toml`.
+Adding a label does not start a build: after labelling, comment
+`@dependabot rebase` or retry the deploy in Netlify.
+
 ## Domain
 
 `eskimojo.dev` is owned by the site owner and registered through Namecheap.
