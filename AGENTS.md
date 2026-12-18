@@ -70,8 +70,8 @@ server instead of the managed preview on port 4173. Install the test browser fir
 When changing workflows, validate them with Actionlint and Zizmor.
 
 [Dependabot automerge](.github/workflows/dependabot-automerge.yml) enables
-rebase auto-merge for minor and patch updates, and for every `typescript`
-update because it tracks nightly builds. The [pnpm](.github/workflows/bump-pnpm.yml)
+rebase auto-merge for minor and patch updates. Dependabot treats `typescript`
+nightly builds as patch updates, so those are included. The [pnpm](.github/workflows/bump-pnpm.yml)
 and [Vite+](.github/workflows/bump-vite-plus.yml) bump workflows enable rebase
 auto-merge on every pull request they open. The "Require CI" ruleset holds those
 merges until `Basic checks` passes; repository admins can bypass it.
