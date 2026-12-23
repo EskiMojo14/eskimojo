@@ -217,8 +217,8 @@ importers:
         specifier: ^2.16.0
         version: 2.16.0(@types/react@19.3.4)(react-redux@9.3.2(@types/react@19.3.4)(react@19.3.1)(redux@5.0.1))(react@19.3.1)
       '@tanstack/charts':
-        specifier: 1.5.1
-        version: 1.5.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(solid-js@1.9.20)
+        specifier: 1.6.0
+        version: 1.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(solid-js@1.9.20)
       '@tanstack/react-devtools':
         specifier: 0.10.17
         version: 0.10.17(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(csstype@3.2.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -452,8 +452,8 @@ importers:
         specifier: ^6.0.0
         version: 6.0.0
       seroval:
-        specifier: ^1.9.4
-        version: 1.9.4
+        specifier: ^1.9.5
+        version: 1.9.5
       storybook:
         specifier: 11.0.7
         version: 11.0.7(@types/react@19.3.4)(prettier@3.9.10)(react@19.3.1)
@@ -3032,8 +3032,8 @@ packages:
   '@swc/helpers@0.5.23':
     resolution: {integrity: sha512-5lSsMOTXURePglDfvuAQUqkGek9Hg2kksOYay2m0+XR++b2NWYL/4sWyuvVBIs8oKnJaxkdi9whaL/sqN13afw==}
 
-  '@tanstack/charts@1.5.1':
-    resolution: {integrity: sha512-FN0g+KXA6M59lo0jkSY7fj9Z3C7Mes5MgmeSCyhDyhomg2hayFY7sagIYCRip4zZFawDh4imi+5ETzryKbtc4Q==}
+  '@tanstack/charts@1.6.0':
+    resolution: {integrity: sha512-9fFIHvN8J4EuFUW0HX8Vb+tra1QfHK3w/9aUv3dgzCozKIHlNMkNEtAiv6dgbVY1YWzaDZhII9isCKeeG/T4Ug==}
     peerDependencies:
       '@angular/core': '>=19'
       '@angular/platform-browser': '>=19'
@@ -6792,8 +6792,8 @@ packages:
     resolution: {integrity: sha512-CqbIVfk/7GL3ITwZI55lcPbpQbjHZ2DD5cUj4iH7E9YsCfHNJV1mx7yNp86Z84w5IpmkZZS/2s5vPOWmVWSdQg==}
     engines: {node: '>=10'}
 
-  seroval@1.9.4:
-    resolution: {integrity: sha512-BJkJTbVUlkbQhP5E2ItIL5Ud5wb3wpJTBC0u1SjD/Ga64rhd1pE5M3vUsf8MjNG+neFgJod0zYobrW815qOw4w==}
+  seroval@1.9.5:
+    resolution: {integrity: sha512-oNr6ehlrUNc3AaxwYEiqWxolMnAXj4GZmQ6IlNrgfUmkMzJ6Bg2+RWcIPIfldhpYVOwkI61TJBujemAPfMsc7A==}
     engines: {node: '>=20'}
 
   set-cookie-parser@3.2.2:
@@ -9742,7 +9742,7 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  '@tanstack/charts@1.5.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(solid-js@1.9.20)':
+  '@tanstack/charts@1.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(solid-js@1.9.20)':
     dependencies:
       '@types/d3-force': 3.0.10
       '@types/d3-geo': 3.1.1
@@ -10005,8 +10005,8 @@ snapshots:
     dependencies:
       '@tanstack/history': 1.162.5
       cookie-es: 3.1.1
-      seroval: 1.9.4
-      seroval-plugins: 1.7.7(seroval@1.9.4)
+      seroval: 1.9.5
+      seroval-plugins: 1.7.7(seroval@1.9.5)
 
   '@tanstack/router-devtools-core@1.168.5(@tanstack/router-core@1.172.0(patch_hash=ca4760c021eb7ee5e36b00b0a0297b848a96b64ab21df1afaa601e7831335576))(csstype@3.2.3)':
     dependencies:
@@ -10079,7 +10079,7 @@ snapshots:
       '@tanstack/router-core': 1.172.0(patch_hash=ca4760c021eb7ee5e36b00b0a0297b848a96b64ab21df1afaa601e7831335576)
       '@tanstack/start-fn-stubs': 1.162.0
       '@tanstack/start-storage-context': 1.167.42
-      seroval: 1.9.4
+      seroval: 1.9.5
 
   '@tanstack/start-fn-stubs@1.162.0': {}
 
@@ -10098,7 +10098,7 @@ snapshots:
       lightningcss: 1.33.0
       pathe: 2.0.3
       picomatch: 4.0.7
-      seroval: 1.9.4
+      seroval: 1.9.5
       source-map: 0.7.6
       srvx: 1.0.8
       tinyglobby: 0.2.17
@@ -10129,7 +10129,7 @@ snapshots:
       '@tanstack/start-storage-context': 1.167.42
       cookie-es: 3.1.1
       fetchdts: 0.2.0
-      seroval: 1.9.4
+      seroval: 1.9.5
 
   '@tanstack/start-storage-context@1.167.42':
     dependencies:
@@ -14041,13 +14041,13 @@ snapshots:
     dependencies:
       seroval: 1.6.12
 
-  seroval-plugins@1.7.7(seroval@1.9.4):
+  seroval-plugins@1.7.7(seroval@1.9.5):
     dependencies:
-      seroval: 1.9.4
+      seroval: 1.9.5
 
   seroval@1.6.12: {}
 
-  seroval@1.9.4: {}
+  seroval@1.9.5: {}
 
   set-cookie-parser@3.2.2: {}
 
