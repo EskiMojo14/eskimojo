@@ -20,6 +20,9 @@ const mdxContentInclude = /\.mdx\?content$/;
 const viteReactInclude = [/\.(js|jsx|ts|tsx|mdx)$/, mdxContentInclude];
 
 // Allow type-aware linting to execute the content mapper configured in tsconfig.json.
+// This only reaches `vp lint`, which evaluates this file inside Oxlint. `vp check` does not, so the
+// package scripts and pre-commit hook set the variable themselves.
+// See https://github.com/voidzero-dev/vite-plus/issues/3476
 process.env.TSRS_LINT_RUN_EXTERNAL_CODE ??= "1";
 
 // Set HEADLESS=false to watch browser and Storybook tests run.
