@@ -26,8 +26,8 @@
     "theme:generate": "node scripts/generate-theme.ts",
     "motion:generate": "node scripts/generate-motion.ts",
     "prepare": "vp config",
-    "check": "vp check && vpr lint:css:all && vpr typecheck",
-    "check:fix": "vp check --fix && vpr lint:css:all --fix && vpr typecheck"
+    "check": "TSRS_LINT_RUN_EXTERNAL_CODE=1 vp check && vpr lint:css:all && vpr typecheck",
+    "check:fix": "TSRS_LINT_RUN_EXTERNAL_CODE=1 vp check --fix && vpr lint:css:all --fix && vpr typecheck"
   },
   "dependencies": {
     "@material/material-color-utilities": "0.4.0",

@@ -1,2 +1,5 @@
+# Staged `vp check` needs this for the content mapper in tsconfig.json.
+export TSRS_LINT_RUN_EXTERNAL_CODE=1
+
 vp staged
 vpx scripts/pre-commit-typecheck.ts

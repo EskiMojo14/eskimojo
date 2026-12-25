@@ -63,6 +63,10 @@ installed on every run because they are not part of the browser cache.
 E2E tests use Playwright Test directly through `vp run test:e2e`.
 Its `config/playwright.config.ts` starts and stops the production preview server.
 
+Use `vp run check` rather than the built-in `vp check`: the script sets
+`TSRS_LINT_RUN_EXTERNAL_CODE=1`, without which type-aware linting rejects the
+content mapper in `tsconfig.json` and reports false unused-directive errors.
+
 To reproduce its checks locally, run `vp run check`, `vp run build`,
 `vp test run`, and `vp run test:e2e`. Set `E2E_BASE_URL` to use an external
 server instead of the managed preview on port 4173. Install the test browser first with
