@@ -84,10 +84,11 @@ and [Vite+](.github/workflows/bump-vite-plus.yml) bump workflows enable rebase
 auto-merge on every pull request they open. The "Require CI" ruleset holds those
 merges until `Basic checks` passes; repository admins can bypass it.
 
-All three workflows enable automerge with `BOT_GH_TOKEN`, because merges enabled
-with the default `GITHUB_TOKEN` don't trigger CI on `main`. Workflows triggered
-by Dependabot can't read Actions secrets, so the token is stored twice: as an
-Actions secret and as a Dependabot secret. Update both when rotating it.
+All three workflows enable automerge with `BOT_GH_TOKEN`. Merges enabled with
+the default `GITHUB_TOKEN` don't trigger CI on `main`, and GitHub doesn't
+reliably delete their branches. Workflows triggered by Dependabot can't read
+Actions secrets, so the token is stored twice: as an Actions secret and as a
+Dependabot secret. Update both when rotating it.
 
 Vitest excludes the Netlify plugin so its Vite servers do not start platform
 emulation or race to install Deno. Keep Netlify enabled for normal dev and
