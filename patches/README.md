@@ -17,7 +17,7 @@
   Remove when the published package includes the extensions, after verifying
   `vp run theme:generate` and the theme generator tests without the patch.
 
-- [TanStack Router Core 1.171.39](@tanstack__router-core@1.171.39.patch):
+- [TanStack Router Core 1.173.1](@tanstack__router-core@1.173.1.patch):
   Handle the `ready` and `finished` promises of navigation view transitions.
   The router only returns `updateCallbackDone`, so when a navigation starts
   before the previous transition is ready, the skipped transition's `ready`

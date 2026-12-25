@@ -1,9 +1,7 @@
 diff --git a/dist/cjs/router.cjs b/dist/cjs/router.cjs
 --- a/dist/cjs/router.cjs
 +++ b/dist/cjs/router.cjs
-@@ -503,7 +503,11 @@ var RouterCore = class {
- 					startViewTransitionParams = {
- 						update: fn,
+@@ -508,7 +508,11 @@ var RouterCore = class {
  						types: resolvedViewTransitionTypes
  					};
  				} else startViewTransitionParams = fn;
@@ -19,9 +17,7 @@ diff --git a/dist/cjs/router.cjs b/dist/cjs/router.cjs
 diff --git a/dist/esm/router.js b/dist/esm/router.js
 --- a/dist/esm/router.js
 +++ b/dist/esm/router.js
-@@ -495,7 +495,11 @@ var RouterCore = class {
- 					startViewTransitionParams = {
- 						update: fn,
+@@ -508,7 +508,11 @@ var RouterCore = class {
  						types: resolvedViewTransitionTypes
  					};
  				} else startViewTransitionParams = fn;

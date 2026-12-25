@@ -12,10 +12,10 @@ minimumReleaseAgeExcludePrune: true
 overrides:
   vite@*: "catalog:"
   vitest@*: "catalog:"
-  "@tanstack/router-core": "1.172.0"
+  "@tanstack/router-core": "1.173.1"
 patchedDependencies:
   "@material/material-color-utilities@0.4.0": patches/@material__material-color-utilities@0.4.0.patch
-  "@tanstack/router-core@1.172.0": patches/@tanstack__router-core@1.172.0.patch
+  "@tanstack/router-core@1.173.1": patches/@tanstack__router-core@1.173.1.patch
   postcss-extend-rule@4.0.0: patches/postcss-extend-rule@4.0.0.patch
 permissions:
   "@reduxjs/toolkit":
