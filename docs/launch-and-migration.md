@@ -17,12 +17,16 @@ to exclude the TanStack Start and Netlify application plugins, as well as the
 application MDX plugin. Keep these plugins enabled for normal application
 builds; Storybook's framework handles its own routing and server-code mocks.
 
-### Dependabot previews
+### Deploy previews
 
-Both projects skip Deploy Previews for Dependabot pull requests unless the pull
-request has the `preview` label, using the `ignore` command in `netlify.toml`.
-Adding a label does not start a build: after labelling, comment
-`@dependabot rebase` or retry the deploy in Netlify.
+Both projects skip Deploy Previews for every pull request unless it has the
+`preview` label, using the `ignore` command in `netlify.toml`. Production and
+other non-pull-request builds always run. The command reads labels from the
+public GitHub API without a token; if that request fails, the build is skipped.
+
+Adding a label does not start a build. After labelling a pull request, push a
+commit, comment `@dependabot rebase` on a Dependabot pull request, or retry the
+deploy in Netlify.
 
 ## Domain
 
