@@ -215,7 +215,7 @@ importers:
         version: 0.4.0(patch_hash=b1ce5dea9a31733ac3ddd4b236a80185e050df5f98e48bb7fd93f8ccf3f58378)
       '@reduxjs/toolkit':
         specifier: ^2.17.0
-        version: 2.17.0(@types/react@19.3.4)(react-redux@9.3.2(@types/react@19.3.4)(react@19.3.1)(redux@5.0.1))(react@19.3.1)
+        version: 2.17.0(@types/react@19.3.4)(react-redux@9.3.3(@types/react@19.3.4)(react@19.3.1)(redux@5.0.1))(react@19.3.1)
       '@tanstack/charts':
         specifier: 1.6.1
         version: 1.6.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(solid-js@1.9.20)
@@ -268,8 +268,8 @@ importers:
         specifier: ^6.1.7
         version: 6.1.7(@types/react@19.3.4)(react@19.3.1)
       react-redux:
-        specifier: ^9.3.2
-        version: 9.3.2(@types/react@19.3.4)(react@19.3.1)(redux@5.0.1)
+        specifier: ^9.3.3
+        version: 9.3.3(@types/react@19.3.4)(react@19.3.1)(redux@5.0.1)
       required-react-context:
         specifier: ^1.4.1
         version: 1.4.1(react@19.3.1)
@@ -452,8 +452,8 @@ importers:
         specifier: ^6.0.0
         version: 6.0.0
       seroval:
-        specifier: ^1.9.5
-        version: 1.9.5
+        specifier: ^1.9.7
+        version: 1.9.7
       storybook:
         specifier: 11.1.0
         version: 11.1.0(@types/react@19.3.4)(prettier@3.9.10)(react@19.3.1)
@@ -6470,8 +6470,8 @@ packages:
   react-is@19.3.1:
     resolution: {integrity: sha512-RRieF6IyxQBkcK6pP8xOHprLTPW6QjRkbGdImtqNme+/hYVwCZkLQLdlZGOhUqXwkS9IEynaGvPJtv6XB/cz0Q==}
 
-  react-redux@9.3.2:
-    resolution: {integrity: sha512-epJxEu+axW2y3O8EwYmRoqYL9/rCc64hLuctha/jeuOIZZknev/n32liFE1gi3tOxJmZ9igUybStBNiNx/mCXg==}
+  react-redux@9.3.3:
+    resolution: {integrity: sha512-fP3qV5wbxt6frixn4FPlFrwNZU2fbw2c8L3Xu8p0dpmP+YM9JFG3/A+tFb2559t84ZWJRRBERG+y9Ck/pXE66A==}
     peerDependencies:
       '@types/react': ^18.2.25 || ^19
       react: ^18.0 || ^19
@@ -6726,8 +6726,8 @@ packages:
     resolution: {integrity: sha512-CqbIVfk/7GL3ITwZI55lcPbpQbjHZ2DD5cUj4iH7E9YsCfHNJV1mx7yNp86Z84w5IpmkZZS/2s5vPOWmVWSdQg==}
     engines: {node: '>=10'}
 
-  seroval@1.9.5:
-    resolution: {integrity: sha512-oNr6ehlrUNc3AaxwYEiqWxolMnAXj4GZmQ6IlNrgfUmkMzJ6Bg2+RWcIPIfldhpYVOwkI61TJBujemAPfMsc7A==}
+  seroval@1.9.7:
+    resolution: {integrity: sha512-Ddr2ZJrkw5jaec8bUkbzuIsc6i2Rp8Jgy8azLD5TfmDlPMxivxpLQb+XkDBomUFe/AlwCVxpCS7eNCQ/MVBZSw==}
     engines: {node: '>=20'}
 
   set-cookie-parser@3.2.2:
@@ -9303,7 +9303,7 @@ snapshots:
 
   '@polka/url@1.0.0-next.29': {}
 
-  '@reduxjs/toolkit@2.17.0(@types/react@19.3.4)(react-redux@9.3.2(@types/react@19.3.4)(react@19.3.1)(redux@5.0.1))(react@19.3.1)':
+  '@reduxjs/toolkit@2.17.0(@types/react@19.3.4)(react-redux@9.3.3(@types/react@19.3.4)(react@19.3.1)(redux@5.0.1))(react@19.3.1)':
     dependencies:
       '@standard-schema/spec': 1.1.0
       '@standard-schema/utils': 0.3.0
@@ -9314,7 +9314,7 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.4
       react: 19.3.1
-      react-redux: 9.3.2(@types/react@19.3.4)(react@19.3.1)(redux@5.0.1)
+      react-redux: 9.3.3(@types/react@19.3.4)(react@19.3.1)(redux@5.0.1)
 
   '@rolldown/pluginutils@1.1.2': {}
 
@@ -9913,8 +9913,8 @@ snapshots:
       '@tanstack/history': 1.162.6
       cookie-es: 3.1.1
       isbot: 5.2.6
-      seroval: 1.9.5
-      seroval-plugins: 1.9.1(seroval@1.9.5)
+      seroval: 1.9.7
+      seroval-plugins: 1.9.1(seroval@1.9.7)
 
   '@tanstack/router-devtools-core@1.168.7(@tanstack/router-core@1.173.1(patch_hash=1ad8f85f642efcde2888235f2bab4f20b2b4399322f27673d95d3e3936c1aaf4))(csstype@3.2.3)':
     dependencies:
@@ -9987,7 +9987,7 @@ snapshots:
       '@tanstack/router-core': 1.173.1(patch_hash=1ad8f85f642efcde2888235f2bab4f20b2b4399322f27673d95d3e3936c1aaf4)
       '@tanstack/start-fn-stubs': 1.162.1
       '@tanstack/start-storage-context': 1.167.44
-      seroval: 1.9.5
+      seroval: 1.9.7
 
   '@tanstack/start-fn-stubs@1.162.1': {}
 
@@ -10006,7 +10006,7 @@ snapshots:
       lightningcss: 1.33.0
       pathe: 2.0.3
       picomatch: 4.0.7
-      seroval: 1.9.5
+      seroval: 1.9.7
       source-map: 0.7.6
       srvx: 1.0.8
       tinyglobby: 0.2.17
@@ -10037,7 +10037,7 @@ snapshots:
       '@tanstack/start-storage-context': 1.167.44
       cookie-es: 3.1.1
       fetchdts: 0.2.0
-      seroval: 1.9.5
+      seroval: 1.9.7
 
   '@tanstack/start-storage-context@1.167.44':
     dependencies:
@@ -13556,7 +13556,7 @@ snapshots:
 
   react-is@19.3.1: {}
 
-  react-redux@9.3.2(@types/react@19.3.4)(react@19.3.1)(redux@5.0.1):
+  react-redux@9.3.3(@types/react@19.3.4)(react@19.3.1)(redux@5.0.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
@@ -13916,13 +13916,13 @@ snapshots:
     dependencies:
       seroval: 1.6.12
 
-  seroval-plugins@1.9.1(seroval@1.9.5):
+  seroval-plugins@1.9.1(seroval@1.9.7):
     dependencies:
-      seroval: 1.9.5
+      seroval: 1.9.7
 
   seroval@1.6.12: {}
 
-  seroval@1.9.5: {}
+  seroval@1.9.7: {}
 
   set-cookie-parser@3.2.2: {}
 
