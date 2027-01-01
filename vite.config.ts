@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import eslintPluginE18e from "@e18e/eslint-plugin";
 import eslintPluginQuery from "@tanstack/eslint-plugin-query";
 import eslintPluginRouter from "@tanstack/eslint-plugin-router";
-import { defineConfig, lazyPlugins } from "vite-plus";
+import { defineConfig, lazyPlugins, type Plugin } from "vite-plus";
 import { playwright } from "vite-plus/test/browser-playwright";
 
 import { promiseAllKeyed } from "#/utils/index.ts";
@@ -233,10 +233,17 @@ const config = defineConfig({
       svgr: import("vite-plugin-svgr"),
     });
 
-    const applicationMdx = mdx({
+    // @mdx-js/rollup's own type only declares `name`, hiding the hooks we wrap below.
+    const applicationMdx: Plugin = mdx({
       remarkPlugins: [remarkGfm, remarkFrontmatter, remarkMdxFrontmatter],
       rehypePlugins: [rehypePrism, prismTokens],
     });
+
+    const mdxTransform = applicationMdx.transform;
+
+    if (typeof mdxTransform !== "function") {
+      throw new TypeError("Expected @mdx-js/rollup to provide a transform function");
+    }
 
     return [
       devtools(),
@@ -265,7 +272,7 @@ const config = defineConfig({
         transform: {
           // Storybook owns docs MDX; ?content selects the application's compiler.
           filter: process.env.STORYBOOK === "true" ? { id: mdxContentInclude } : undefined,
-          handler: applicationMdx.transform,
+          handler: mdxTransform,
         },
       },
       viteReact({ include: viteReactInclude }),
